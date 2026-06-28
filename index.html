@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>EPS Group | Ayman Maher - NFC Digital Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      /* === Core Colors === */
+      --accent: #2dd4bf;
+      --accent-glow: rgba(45, 212, 191, 0.35);
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      
+      /* === Dark Mode Defaults (Original) === */
+      --bg-body: #060a14;
+      --bg-gradient-1: rgba(45, 212, 191, 0.06);
+      --bg-gradient-2: rgba(59, 130, 246, 0.05);
+      --card-bg: rgba(12, 18, 35, 0.82);
+      --section-bg: rgba(15, 23, 42, 0.55);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-hover: rgba(45, 212, 191, 0.3);
+      --orb-opacity: 0.4;
+      --particle-color: rgba(45, 212, 191, 0.4);
+      --grid-opacity: 0.015;
+      --shadow-color: rgba(0, 0, 0, 0.4);
+      --grid-color: 255, 255, 255; /* أبيض للوضع الليلي */
+    }
+
+    /* === Light Mode Variables === */
+    [data-theme="light"] {
+      --bg-body: #f1f5f9; /* Light Slate Background */
+      --bg-gradient-1: rgba(45, 212, 191, 0.15);
+      --bg-gradient-2: rgba(59, 130, 246, 0.12);
+      --card-bg: rgba(255, 255, 255, 0.85); /* Semi-transparent white */
+      --section-bg: rgba(248, 250, 252, 0.6);
+      --text-primary: #0f172a; /* Dark Slate Text */
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: rgba(0, 0, 0, 0.06);
+      --border-hover: rgba(45, 212, 191, 0.4);
+      --orb-opacity: 0.15; /* Make orbs very subtle */
+      --particle-color: rgba(45, 212, 191, 0.25);
+      --grid-opacity: 0.05;
+      --shadow-color: rgba(0, 0, 0, 0.08);
+      --grid-color: 0, 0, 0; /* أسود للوضع النهاري */
+    }
+
+    /* Apply Variable to Body Background */
+    body {
+      background: var(--bg-body);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      /* تم حذف السطر الثابت هنا ليستخدم المتغير */
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 40%, var(--bg-gradient-1) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, var(--bg-gradient-2) 0%, transparent 50%),
+        /* التدرج اللوني العميق للخلفية (للوضع الليلي) */
+        linear-gradient(180deg, #060a14 0%, #0b1120 40%, #0f172a 100%);
+    }
+
+    /* تعديل خاص للخلفية عند تفعيل الوضع النهاري */
+    [data-theme="light"] .bg-gradient {
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 40%, var(--bg-gradient-1) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, var(--bg-gradient-2) 0%, transparent 50%),
+        /* في الوضع النهاري نجعل الخلفية مسطحة ولونها واحد */
+        linear-gradient(180deg, var(--bg-body) 0%, var(--bg-body) 100%);
+    }
+
+    /* Floating Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      /* استخدام متغير الشفافية */
+      opacity: var(--orb-opacity);
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.15), transparent 70%);
+      top: -100px; left: -100px;
+      animation-duration: 25s;
+    }
+
+    .orb-2 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12), transparent 70%);
+      bottom: -80px; right: -80px;
+      animation-duration: 20s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-duration: 30s;
+      animation-delay: -10s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -40px) scale(1.05); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(40px, 30px) scale(1.02); }
+    }
+
+    /* Particle Canvas */
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Grid pattern overlay */
+    .grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        /* استخدام متغير لون الشبكة */
+        linear-gradient(rgba(var(--grid-color), var(--grid-opacity)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--grid-color), var(--grid-opacity)) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 20%, transparent 70%);
+    }
+
+    /* ===== FLOATING QR BUTTON ===== */
+    .qr-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #3b82f6);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(45, 212, 191, 0.3);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .qr-float:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 12px 30px rgba(45, 212, 191, 0.4);
+    }
+
+    /* ===== MODAL OVERLAY ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ===== MODAL CONTENT ===== */
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      width: 90%;
+      max-width: 340px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.show .modal-content {
+      transform: scale(1);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .close-modal:hover { color: var(--text-primary); }
+
+    .qr-header h3 {
+      color: var(--text-primary);
+      margin: 10px 0 5px;
+      font-size: 1.2rem;
+    }
+
+    .qr-header p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .qr-image-wrapper {
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 1rem;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .qr-image-wrapper img {
+      display: block;
+      width: 180px;
+      height: 180px;
+    }
+
+    @media (max-width: 700px) {
+      .qr-float {
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+        bottom: 15px;
+        left: 15px;
+      }
+    }
+
+    /* ===== MAIN CARD ===== */
+    .nfc-card {
+      max-width: 1300px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      animation: cardEntry 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardEntry {
+      0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Animated Gradient Border */
+    .card-border {
+      position: relative;
+      border-radius: 2rem;
+      padding: 1.5px;
+      background: linear-gradient(135deg, 
+        rgba(45, 212, 191, 0.4), 
+        rgba(59, 130, 246, 0.2), 
+        rgba(139, 92, 246, 0.15),
+        rgba(45, 212, 191, 0.1),
+        rgba(59, 130, 246, 0.3)
+      );
+      background-size: 400% 400%;
+      animation: borderShimmer 8s ease infinite;
+      box-shadow: 
+        0 0 40px rgba(45, 212, 191, 0.06),
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 0 0 0.5px rgba(255, 255, 255, 0.03);
+    }
+
+    @keyframes borderShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .card-inner {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-radius: calc(2rem - 1.5px);
+      padding: clamp(1.2rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Inner glow */
+    .card-inner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+    }
+
+    .card-inner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30%;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.03), transparent);
+      pointer-events: none;
+    }
+
+    /* ===== BRAND HEADER — Logo at top ===== */
+    .brand-header {
+      display: flex;
+      justify-content: center;
+      padding-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .brand-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.2), transparent);
+    }
+
+    /* ===== PROFILE HEADER ===== */
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .profile-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 5%;
+      right: 5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-subtle), rgba(45, 212, 191, 0.15), var(--border-subtle), transparent);
+    }
+
+    /* Avatar — 3D Pop-Out Effect */
+    .avatar-wrapper {
+      position: relative;
+      flex-shrink: 0;
+      width: clamp(130px, 30vw, 180px);
+      height: clamp(150px, 35vw, 210px);
+      z-index: 2;
+      /* allow overflow for the 3D pop-out */
+      clip-path: none;
+      margin-top: -30px;
+    }
+
+    .avatar-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 3px;
+      position: relative;
+      background: conic-gradient(from 0deg, #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf);
+      animation: ringRotate 6s linear infinite;
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+    }
+
+    .avatar-wrapper:hover .avatar-ring {
+      transform: translateY(-18px) scale(1.06);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 40px rgba(45, 212, 191, 0.12);
+    }
+
+    @keyframes ringRotate {
+      0%   { background: conic-gradient(from 0deg,   #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf); }
+      100% { background: conic-gradient(from 360deg, #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf); }
+    }
+
+    /* soft glow OUTSIDE the ring */
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(from 180deg, rgba(45, 212, 191, 0.25), transparent 25%, transparent 75%, rgba(45, 212, 191, 0.25));
+      animation: ringRotate 6s linear infinite reverse;
+      filter: blur(10px);
+      z-index: -1;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    }
+
+    .avatar-wrapper:hover .avatar-img {
+      transform: scale(1.04);
+    }
+
+    /* Status indicator */
+    .status-dot {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 20px;
+      height: 20px;
+      background: #0f172a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #0c1223;
+      z-index: 10;
+    }
+
+    .status-dot::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    }
+
+    /* Name & Title */
+    .name-title {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .name-title h1 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      border-radius: 100px;
+      padding: clamp(0.3rem, 0.8vw, 0.4rem) clamp(0.6rem, 1.5vw, 1rem);
+      font-size: clamp(0.75rem, 2vw, 0.85rem);
+      font-weight: 500;
+      color: #99f6e4;
+      margin-bottom: 0.8rem;
+    }
+
+    .role-badge i { font-size: 0.75rem; }
+
+    .company-name {
+      font-size: clamp(0.8rem, 2vw, 0.9rem);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-date {
+      font-size: clamp(0.7rem, 1.5vw, 0.78rem);
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .profile-date i { color: var(--accent); font-size: 0.7rem; }
+
+    .live-clock {
+      font-size: clamp(0.72rem, 1.5vw, 0.8rem);
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .live-clock i { color: var(--accent); font-size: 0.7rem; }
+
+    .live-clock .clock-blink {
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .company-name i { color: var(--accent); font-size: 0.8rem; }
+
+    /* Company Logo — 3D Tilt Effect with glow ring */
+    .company-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1.4rem;
+      padding: 3px;
+      position: relative;
+      background: conic-gradient(from 90deg, #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf);
+      animation: ringRotate 8s linear infinite;
+      transition: box-shadow 0.3s ease;
+      cursor: pointer;
+      will-change: transform;
+    }
+
+    /* outer glow ring */
+    .company-logo::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 1.6rem;
+      background: conic-gradient(from 270deg, rgba(45, 212, 191, 0.2), transparent 30%, transparent 70%, rgba(45, 212, 191, 0.2));
+      animation: ringRotate 8s linear infinite reverse;
+      filter: blur(12px);
+      z-index: -1;
+    }
+
+    .company-logo:hover {
+      box-shadow:
+        0 20px 40px rgba(0,0,0,0.3),
+        0 0 30px rgba(45, 212, 191, 0.08);
+    }
+
+    .company-logo-inner {
+      background: var(--card-bg);
+      border-radius: calc(1.4rem - 3px);
+      padding: clamp(0.9rem, 2.5vw, 1.5rem) clamp(1.4rem, 3.5vw, 2.2rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .company-logo img {
+      height: clamp(50px, 10vw, 70px);
+      width: auto;
+      max-width: clamp(130px, 25vw, 180px);
+      object-fit: contain;
+      filter: brightness(1.15) contrast(1.05);
+      display: block;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.15s ease;
+    }
+
+    /* glossy light that follows cursor */
+    .company-logo-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle at var(--tilt-x, 50%) var(--tilt-y, 50%),
+        rgba(255,255,255,0.1) 0%,
+        rgba(255,255,255,0.02) 35%,
+        transparent 65%
+      );
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .company-logo:hover .company-logo-inner::before {
+      opacity: 1;
+    }
+
+    /* bottom edge light */
+    .company-logo-inner::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      border-radius: inherit;
+      background: linear-gradient(to top, rgba(45, 212, 191, 0.05), transparent);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .company-logo:hover .company-logo-inner::after {
+      opacity: 1;
+    }
+
+    /* ===== INFO GRID ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Section Cards */
+    .info-card {
+      background: var(--section-bg);
+      border-radius: clamp(1rem, 2vw, 1.5rem);
+      padding: clamp(1rem, 2vw, 1.8rem) clamp(0.8rem, 2vw, 1.5rem);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .info-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(45, 212, 191, 0.04);
+    }
+
+    .info-card:hover::before { opacity: 1; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .section-icon.contact-icon {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(45, 212, 191, 0.05));
+      color: #2dd4bf;
+    }
+
+    .section-icon.social-icon {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+      color: #60a5fa;
+    }
+
+    .section-icon.location-icon {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.05));
+      color: #c084fc;
+    }
+
+    .section-title {
+      font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.2px;
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.6rem, 1.5vw, 0.7rem);
+      color: var(--text-muted);
+      margin-top: 1px;
+      font-weight: 400;
+    }
+
+    /* Contact Items */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      transition: background 0.2s;
+    }
+
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-item:hover {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      padding-left: 8px;
+      padding-right: 8px;
+      margin-left: -8px;
+      margin-right: -8px;
+    }
+
+    .contact-info {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1.5vw, 12px);
+      font-size: clamp(0.78rem, 2vw, 0.88rem);
+      color: #cbd5e1;
+      min-width: 0;
+    }
+
+    .contact-info .icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.2s;
+    }
+
+    .contact-item:hover .icon-box {
+      background: var(--accent-soft);
+    }
+
+    .contact-info .icon-box.phone-icon { color: #2dd4bf; }
+    .contact-info .icon-box.email-icon { color: #60a5fa; }
+    .contact-info .icon-box.web-icon { color: #c084fc; }
+    .contact-info .icon-box.whatsapp-icon { color: #25D366; }
+    .contact-info .icon-box.linkedin-icon { color: #0a66c2; }
+    .contact-info .icon-box.behance-icon { color: #0035cc; }
+
+    .contact-value {
+      font-weight: 500;
+      word-break: break-all;
+      min-width: 0;
+    }
+
+    .contact-value a {
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.2s;
+      display: inline-block;
+    }
+
+    .contact-value a:hover { color: var(--accent); }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(45, 212, 191, 0.2);
+    }
+
+    .copy-btn:active { transform: scale(0.92); }
+
+    .copy-btn.copied {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    /* WhatsApp Direct */
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.12), rgba(37, 211, 102, 0.04));
+      border: 1px solid rgba(37, 211, 102, 0.2);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #e2e8f0;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+      margin-top: 1rem;
+      font-family: inherit;
+    }
+
+    .whatsapp-btn i.fa-whatsapp { font-size: 1.2rem; color: #25D366; }
+    .whatsapp-btn .arrow { margin-left: auto; font-size: 0.7rem; color: var(--text-muted); transition: transform 0.2s; }
+
+    .whatsapp-btn:hover {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(37, 211, 102, 0.08));
+      border-color: rgba(37, 211, 102, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .whatsapp-btn:hover .arrow { transform: translateX(3px); }
+
+    /* Social Section */
+    .social-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.25s;
+    }
+
+    .social-link .s-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: all 0.25s;
+    }
+
+    .social-link.linkedin .s-icon { background: rgba(10, 102, 194, 0.15); color: #0a66c2; }
+    .social-link.behance .s-icon { background: rgba(0, 53, 204, 0.15); color: #0035cc; }
+    .social-link.facebook .s-icon { background: rgba(24, 119, 242, 0.15); color: #1877f2; }
+    .social-link.instagram .s-icon { background: rgba(225, 48, 108, 0.15); color: #e1306c; }
+    .social-link.youtube .s-icon { background: rgba(255, 0, 0, 0.12); color: #ff0000; }
+
+    .social-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+      transform: translateX(3px);
+      color: var(--text-primary);
+    }
+
+    .social-link.linkedin:hover { border-color: rgba(10, 102, 194, 0.3); }
+    .social-link.behance:hover { border-color: rgba(0, 53, 204, 0.3); }
+    .social-link.facebook:hover { border-color: rgba(24, 119, 242, 0.3); }
+    .social-link.instagram:hover { border-color: rgba(225, 48, 108, 0.3); }
+    .social-link.youtube:hover { border-color: rgba(255, 0, 0, 0.3); }
+
+    /* ===== COMPANY SERVICES SECTION ===== */
+    .services-section {
+      margin-top: 1.5rem;
+      border-radius: clamp(1rem, 2vw, 1.5rem);
+      padding: clamp(1.2rem, 2vw, 2rem) clamp(1rem, 2vw, 1.5rem);
+      background: var(--section-bg);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .services-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), #3b82f6, transparent);
+      opacity: 0.5;
+    }
+
+    .services-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .services-logo {
+      width: clamp(42px, 8vw, 54px);
+      height: clamp(42px, 8vw, 54px);
+      border-radius: 14px;
+      padding: 2px;
+      background: conic-gradient(from 0deg, #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf);
+      animation: ringRotate 6s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .services-logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .services-logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+      filter: brightness(1.2);
+    }
+
+    .services-title-group {
+      flex: 1;
+    }
+
+    .services-title {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.2px;
+    }
+
+    .services-title .eps-accent {
+      background: linear-gradient(135deg, #2dd4bf, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .services-subtitle {
+      font-size: clamp(0.65rem, 1.4vw, 0.72rem);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(0.5rem, 1.2vw, 0.8rem);
+    }
+
+    .service-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(0.7rem, 1.5vw, 1rem) 0.5rem;
+      border-radius: clamp(10px, 1.5vw, 14px);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+      font-weight: 500;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-link .svc-icon {
+      width: clamp(36px, 6vw, 44px);
+      height: clamp(36px, 6vw, 44px);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .service-link.profile .svc-icon { background: linear-gradient(135deg, rgba(45, 212, 191, 0.15), rgba(45, 212, 191, 0.05)); color: #2dd4bf; }
+    .service-link.portfolio .svc-icon { background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05)); color: #60a5fa; }
+    .service-link.catering .svc-icon { background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.05)); color: #fbbf24; }
+    .service-link.iso .svc-icon { background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(168, 85, 247, 0.05)); color: #c084fc; }
+    .service-link.protocol .svc-icon { background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05)); color: #4ade80; }
+    .service-link.services .svc-icon { background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(236, 72, 153, 0.05)); color: #f472b6; }
+
+    .service-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+      color: var(--text-primary);
+    }
+
+    .service-link.profile:hover { border-color: rgba(45, 212, 191, 0.3); box-shadow: 0 8px 20px rgba(45, 212, 191, 0.06); }
+    .service-link.portfolio:hover { border-color: rgba(59, 130, 246, 0.3); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.06); }
+    .service-link.catering:hover { border-color: rgba(251, 191, 36, 0.3); box-shadow: 0 8px 20px rgba(251, 191, 36, 0.06); }
+    .service-link.iso:hover { border-color: rgba(168, 85, 247, 0.3); box-shadow: 0 8px 20px rgba(168, 85, 247, 0.06); }
+    .service-link.protocol:hover { border-color: rgba(34, 197, 94, 0.3); box-shadow: 0 8px 20px rgba(34, 197, 94, 0.06); }
+    .service-link.services:hover { border-color: rgba(236, 72, 153, 0.3); box-shadow: 0 8px 20px rgba(236, 72, 153, 0.06); }
+
+    .service-link:hover .svc-icon {
+      transform: scale(1.1);
+    }
+
+    .service-link .svc-arrow {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .service-link:hover .svc-arrow {
+      opacity: 1;
+      transform: translateY(0);
+      color: var(--accent);
+    }
+
+    @media (max-width: 700px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+      }
+      .social-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== TAPPABLE CONTACT ICONS GRID ===== */
+    .contact-icons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .tap-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: clamp(0.6rem, 1.5vw, 0.9rem) 0.3rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .tap-icon .tap-ic {
+      width: clamp(38px, 7vw, 46px);
+      height: clamp(38px, 7vw, 46px);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      transition: all 0.3s;
+    }
+
+    .tap-icon .tap-label {
+      font-size: clamp(0.55rem, 1.3vw, 0.65rem);
+      color: var(--text-muted);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.2;
+      transition: color 0.2s;
+    }
+
+    .tap-icon:hover, .tap-icon.active {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .tap-icon:hover .tap-label, .tap-icon.active .tap-label {
+      color: var(--text-secondary);
+    }
+
+    .tap-icon:hover .tap-ic, .tap-icon.active .tap-ic {
+      transform: scale(1.1);
+    }
+
+    .tap-icon.phone-tap .tap-ic { background: linear-gradient(135deg, rgba(45, 212, 191, 0.15), rgba(45, 212, 191, 0.05)); color: #2dd4bf; }
+    .tap-icon.phone-tap.active { border-color: rgba(45, 212, 191, 0.3); }
+    .tap-icon.whatsapp-tap .tap-ic { background: linear-gradient(135deg, rgba(37, 211, 102, 0.15), rgba(37, 211, 102, 0.05)); color: #25D366; }
+    .tap-icon.whatsapp-tap.active { border-color: rgba(37, 211, 102, 0.3); }
+    .tap-icon.email-tap .tap-ic { background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05)); color: #60a5fa; }
+    .tap-icon.email-tap.active { border-color: rgba(59, 130, 246, 0.3); }
+    .tap-icon.web-tap .tap-ic { background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(168, 85, 247, 0.05)); color: #c084fc; }
+    .tap-icon.web-tap.active { border-color: rgba(168, 85, 247, 0.3); }
+    .tap-icon.linkedin-tap .tap-ic { background: linear-gradient(135deg, rgba(10, 102, 194, 0.15), rgba(10, 102, 194, 0.05)); color: #0a66c2; }
+    .tap-icon.linkedin-tap.active { border-color: rgba(10, 102, 194, 0.3); }
+    .tap-icon.behance-tap .tap-ic { background: linear-gradient(135deg, rgba(0, 53, 204, 0.15), rgba(0, 53, 204, 0.05)); color: #0035cc; }
+    .tap-icon.behance-tap.active { border-color: rgba(0, 53, 204, 0.3); }
+
+    /* Expanded contact detail popup */
+    .tap-detail {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 0.5rem;
+      animation: detailIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tap-detail.show { display: flex; }
+
+    @keyframes detailIn {
+      0% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .tap-detail .detail-value {
+      flex: 1;
+      font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+      color: var(--text-primary);
+      font-weight: 500;
+      word-break: break-all;
+      min-width: 0;
+    }
+
+    .tap-detail .detail-value a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .tap-detail .detail-value a:hover { color: var(--accent); }
+
+    .tap-detail .detail-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .tap-detail .detail-action:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(45, 212, 191, 0.2);
+    }
+
+    .tap-detail .detail-action.open-action:hover {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+
+    .tap-detail .detail-action.call-action:hover {
+      background: rgba(45, 212, 191, 0.15);
+      color: #2dd4bf;
+      border-color: rgba(45, 212, 191, 0.3);
+    }
+
+    .tap-detail .detail-action.wa-action:hover {
+      background: rgba(37, 211, 102, 0.15);
+      color: #25D366;
+      border-color: rgba(37, 211, 102, 0.3);
+    }
+
+    @media (max-width: 400px) {
+      .contact-icons-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem;
+      }
+      .tap-icon {
+        padding: 0.5rem 0.2rem;
+      }
+    }
+
+    /* Location */
+    .location-card {
+      grid-column: span 3;
+    }
+
+    .address-content {
+      display: flex;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .address-text {
+      flex: 1;
+    }
+
+    .address-line {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 0.8rem;
+      color: #cbd5e1;
+      font-size: clamp(0.78rem, 2vw, 0.88rem);
+      align-items: flex-start;
+      line-height: 1.6;
+    }
+
+    .address-line i {
+      font-size: 0.85rem;
+      color: #c084fc;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .address-line strong { color: var(--text-primary); }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(168, 85, 247, 0.05));
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      padding: 0.55rem 1.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: #ddd6fe;
+      transition: all 0.25s;
+      margin-top: 0.5rem;
+      font-family: inherit;
+    }
+
+    .map-btn:hover {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(168, 85, 247, 0.1));
+      border-color: rgba(168, 85, 247, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .map-btn i { font-size: 0.85rem; }
+
+    .nfc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .nfc-badge i { color: var(--accent); }
+
+    /* ===== QUICK ACTIONS BAR ===== */
+    .quick-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0.8rem 1rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    /* Save Contact Button Style */
+    .save-contact-btn {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.04));
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .save-contact-btn:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+      border-color: rgba(16, 185, 129, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+    }
+
+    .action-btn.share-profile {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0.04));
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    .action-btn.share-profile:hover {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(59, 130, 246, 0.08));
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.1);
+    }
+
+    .action-btn i { font-size: 0.95rem; }
+
+    /* ===== FOOTER ===== */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .footer-left i { color: var(--accent); font-size: 0.65rem; }
+
+    .footer-badges {
+      display: flex;
+      gap: 8px;
+    }
+
+    .footer-badge {
+      font-size: 0.68rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .footer-badge i { font-size: 0.6rem; }
+
+    /* ===== TOAST ===== */
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(16px);
+      padding: 0.7rem 1.5rem;
+      border-radius: 14px;
+      color: #ccfbf1;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-msg .toast-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(45, 212, 191, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      color: var(--accent);
+    }
+
+    /* ===== ENTRANCE ANIMATIONS ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+
+    /* ===== RESPONSIVE — fluid breakpoints ===== */
+    @media (max-width: 900px) {
+      .profile-header {
+        justify-content: center;
+      }
+
+      .name-title {
+        text-align: center;
+      }
+
+      .role-badge { margin: 0 auto 0.8rem; }
+      .company-name { justify-content: center; }
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(0.8rem, 1.5vw, 1.5rem);
+      }
+      .location-card {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body { padding: clamp(0.6rem, 3vw, 1rem); }
+
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: clamp(0.8rem, 2vw, 1.2rem);
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .location-card { grid-column: span 1; }
+
+      .social-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .address-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-item:hover {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .quick-actions {
+        flex-direction: column;
+      }
+
+      .action-btn { min-width: 100%; }
+
+      .card-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .social-links { grid-template-columns: 1fr; }
+      .avatar-float {
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    /* ===== STICKY FLOATING AVATAR ===== */
+    .avatar-float {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 2px;
+      background: conic-gradient(from 0deg, #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 0 2px rgba(12,18,35,0.9);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(-12px) scale(0.8);
+      cursor: pointer;
+    }
+
+    .avatar-float.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .avatar-float img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #0c1223;
+    }
+
+    /* tooltip on hover */
+    .avatar-float::after {
+      content: 'Ayman Maher';
+      position: absolute;
+      top: 50%;
+      right: calc(100% + 10px);
+      transform: translateY(-50%);
+      white-space: nowrap;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      transform: translateY(-50%) translateX(6px);
+    }
+
+    .avatar-float:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .avatar-float:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 20px rgba(45, 212, 191, 0.15);
+    }
+
+    @media (max-width: 700px) {
+      .avatar-float {
+        top: 12px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+    /* ===== THEME TOGGLE BUTTON ===== */
+    .theme-toggle {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    /* إخفاء الأيقونة غير النشطة */
+    [data-theme="dark"] .theme-toggle .fa-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .fa-moon { display: block; }
+    
+    [data-theme="light"] .theme-toggle .fa-sun { display: block; }
+    [data-theme="light"] .theme-toggle .fa-moon { display: none; }
+
+    /* تحسين مظهر الزر في الوضع النهاري */
+    [data-theme="light"] .theme-toggle {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-layer">
+  <div class="bg-gradient"></div>
+  <div class="grid-pattern"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<canvas id="particles"></canvas>
+
+<!-- Main Card -->
+<div class="nfc-card">
+  <div class="card-border">
+    <div class="card-inner">
+      <!-- Brand Header Theme Toggle -->
+      <div class="brand-header">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch Theme">
+          <i class="fas fa-sun"></i>
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+      <!-- Profile Header -->
+      <div class="profile-header fade-up">
+        <div class="avatar-wrapper">
+          <div class="avatar-ring">
+            <img class="avatar-img" src="https://i.ibb.co/RGMZjkCB/Whats-App-Image-2026-03-30-at-1-18-05-PM.jpg" alt="Ayman Maher">
+          </div>
+          <div class="status-dot" title="Available"></div>
+        </div>
+
+        <div class="name-title">
+          <h1>Ayman Maher</h1>
+          <div class="role-badge">
+            <i class="fas fa-briefcase"></i> General Manager
+          </div>
+          <div class="company-name">
+            <i class="fas fa-building"></i> EPS Group
+          </div>
+          <div class="profile-date">
+            <i class="far fa-calendar"></i>
+            <span id="profileDate">30-03-2026</span>
+          </div>
+          <div class="live-clock">
+            <i class="far fa-clock"></i>
+            <span id="liveClock">00:00:00</span>
+            <span class="clock-blink">•</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions fade-up delay-1">
+        
+        <!-- 1. زر حفظ جهة الاتصال (الجديد) -->
+        <button onclick="saveContact()" class="action-btn save-contact-btn">
+          <i class="fas fa-user-plus"></i> Save Contact
+        </button>
+
+        <!-- 2. زر الاتصال -->
+        <a href="tel:+201501599401" class="action-btn save-contact">
+          <i class="fas fa-phone-alt"></i> Call Now
+        </a>
+        
+        <!-- 3. زر الواتساب -->
+        <a href="https://wa.me/201036489401?text=Hello%20Mr.%20Ayman%2C%20I%20found%20your%20NFC%20card%20and%20would%20like%20to%20connect" target="_blank" class="action-btn save-contact" style="background: linear-gradient(135deg, rgba(37, 211, 102, 0.12), rgba(37, 211, 102, 0.04)); color: #4ade80; border-color: rgba(37, 211, 102, 0.2);">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        
+        <!-- 4. زر المشاركة -->
+        <button onclick="shareProfile()" class="action-btn share-profile">
+          <i class="fas fa-share-nodes"></i> Share Profile
+        </button>
+      </div>
+
+      <!-- Info Grid -->
+      <div class="info-grid">
+        <!-- Contact Direct — Tap Icons -->
+        <div class="info-card fade-up delay-2">
+          <div class="section-header">
+            <div class="section-icon contact-icon"><i class="fas fa-user"></i></div>
+            <div>
+              <div class="section-title">Contact Direct</div>
+              <div class="section-subtitle">Tap any icon to reveal</div>
+            </div>
+          </div>
+
+          <div class="contact-icons-grid">
+            <div class="tap-icon phone-tap" onclick="toggleDetail(this, 'phone')">
+              <div class="tap-ic"><i class="fas fa-phone-alt"></i></div>
+              <span class="tap-label">Phone</span>
+            </div>
+            <div class="tap-icon whatsapp-tap" onclick="toggleDetail(this, 'whatsapp')">
+              <div class="tap-ic"><i class="fab fa-whatsapp"></i></div>
+              <span class="tap-label">WhatsApp</span>
+            </div>
+            <div class="tap-icon email-tap" onclick="toggleDetail(this, 'email')">
+              <div class="tap-ic"><i class="fas fa-envelope"></i></div>
+              <span class="tap-label">Email</span>
+            </div>
+            <div class="tap-icon web-tap" onclick="toggleDetail(this, 'web')">
+              <div class="tap-ic"><i class="fas fa-globe"></i></div>
+              <span class="tap-label">Website</span>
+            </div>
+            <div class="tap-icon linkedin-tap" onclick="toggleDetail(this, 'linkedin')">
+              <div class="tap-ic"><i class="fab fa-linkedin-in"></i></div>
+              <span class="tap-label">LinkedIn</span>
+            </div>
+            <div class="tap-icon behance-tap" onclick="toggleDetail(this, 'behance')">
+              <div class="tap-ic"><i class="fab fa-behance"></i></div>
+              <span class="tap-label">Behance</span>
+            </div>
+          </div>
+
+          <!-- Detail popups (hidden by default) -->
+          <div class="tap-detail" id="detail-phone">
+            <span class="detail-value"><a href="tel:+201501599401">01501599401</a></span>
+            <a href="tel:+201501599401" class="detail-action call-action"><i class="fas fa-phone"></i> Call</a>
+            <button class="detail-action" onclick="copyText('01501599401')"><i class="far fa-copy"></i> Copy</button>
+          </div>
+          <div class="tap-detail" id="detail-whatsapp">
+            <span class="detail-value"><a href="https://wa.me/201036489401" target="_blank">01036489401</a></span>
+            <a href="https://wa.me/201036489401?text=Hello%20Mr.%20Ayman" target="_blank" class="detail-action wa-action"><i class="fab fa-whatsapp"></i> Chat</a>
+            <button class="detail-action" onclick="copyText('01036489401')"><i class="far fa-copy"></i> Copy</button>
+          </div>
+          <div class="tap-detail" id="detail-email">
+            <span class="detail-value"><a href="mailto:ayman.maher@eps-company.com">ayman.maher@eps-company.com</a></span>
+            <a href="mailto:ayman.maher@eps-company.com" class="detail-action open-action"><i class="fas fa-envelope"></i> Send</a>
+            <button class="detail-action" onclick="copyText('ayman.maher@eps-company.com')"><i class="far fa-copy"></i> Copy</button>
+          </div>
+          <div class="tap-detail" id="detail-web">
+            <span class="detail-value"><a href="https://www.eps-company.com" target="_blank">www.eps-company.com</a></span>
+            <a href="https://www.eps-company.com" target="_blank" class="detail-action open-action"><i class="fas fa-external-link-alt"></i> Open</a>
+            <button class="detail-action" onclick="copyText('https://www.eps-company.com')"><i class="far fa-copy"></i> Copy</button>
+          </div>
+          <div class="tap-detail" id="detail-linkedin">
+            <span class="detail-value"><a href="https://www.linkedin.com/in/ayman-maher-b9020818a/" target="_blank">linkedin.com/in/ayman-maher</a></span>
+            <a href="https://www.linkedin.com/in/ayman-maher-b9020818a/" target="_blank" class="detail-action open-action"><i class="fas fa-external-link-alt"></i> Open</a>
+            <button class="detail-action" onclick="copyText('https://www.linkedin.com/in/ayman-maher-b9020818a/')"><i class="far fa-copy"></i> Copy</button>
+          </div>
+          <div class="tap-detail" id="detail-behance">
+            <span class="detail-value"><a href="https://www.behance.net/aymanmaher34" target="_blank">behance.net/aymanmaher34</a></span>
+            <a href="https://www.behance.net/aymanmaher34" target="_blank" class="detail-action open-action"><i class="fas fa-external-link-alt"></i> Open</a>
+            <button class="detail-action" onclick="copyText('https://www.behance.net/aymanmaher34')"><i class="far fa-copy"></i> Copy</button>
+          </div>
+        </div>
+
+        <!-- Social Presence — Company -->
+        <div class="info-card fade-up delay-3">
+          <div class="section-header">
+            <div class="section-icon social-icon"><i class="fas fa-hashtag"></i></div>
+            <div>
+              <div class="section-title">Social Presence</div>
+              <div class="section-subtitle">EPS Company platforms</div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://www.facebook.com/EPS.SUPPLIES?ti=as" target="_blank" rel="noopener noreferrer" class="social-link facebook">
+              <div class="s-icon"><i class="fab fa-facebook-f"></i></div>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.youtube.com/channel/UC_z7_9SaGaAMWGg1lENjfTQ" target="_blank" rel="noopener noreferrer" class="social-link youtube">
+              <div class="s-icon"><i class="fab fa-youtube"></i></div>
+              <span>YouTube</span>
+            </a>
+            <a href="https://www.linkedin.com/in/eps-company-73ba2a1a4" target="_blank" rel="noopener noreferrer" class="social-link linkedin">
+              <div class="s-icon"><i class="fab fa-linkedin-in"></i></div>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://www.instagram.com/elnemseps?igshid=s8dd3offxm3" target="_blank" rel="noopener noreferrer" class="social-link instagram">
+              <div class="s-icon"><i class="fab fa-instagram"></i></div>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="info-card fade-up delay-4">
+          <div class="section-header">
+            <div class="section-icon location-icon"><i class="fas fa-building"></i></div>
+            <div>
+              <div class="section-title">Headquarters</div>
+              <div class="section-subtitle">Cairo, Egypt</div>
+            </div>
+          </div>
+
+          <div class="address-content">
+            <div class="address-text">
+              <div class="address-line">
+                <i class="fas fa-map-pin"></i>
+                <span><strong>EPS Group</strong> — 21 Abdel Majeed Al-Ramali St, Bab Al-Louk, Cairo</span>
+              </div>
+              <div class="address-line">
+                <i class="fas fa-location-dot"></i>
+                <span>Central Cairo Office | Admin & Creative Hub</span>
+              </div>
+              <a href="https://maps.google.com/?q=21+Abdel+Majeed+Al-Ramali+Street+Bab+Al-Louk+Cairo+Egypt" target="_blank" class="map-btn">
+                <i class="fas fa-map-marked-alt"></i> Open in Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="nfc-badge">
+            <i class="fas fa-microchip"></i> Tap NFC to share vCard
+          </div>
+        </div>
+      </div>
+
+      <!-- EPS Services & Profile Section -->
+      <div class="services-section fade-up delay-4">
+        <div class="services-header">
+          <div class="section-icon contact-icon" style="width:44px;height:44px;border-radius:12px;font-size:1.2rem;"><i class="fas fa-folder-open"></i></div>
+          <div class="services-title-group">
+            <div class="services-title"><span class="eps-accent">EPS</span> — Services &amp; Profile</div>
+            <div class="services-subtitle">Company documents &amp; resources</div>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <a href="https://drive.google.com/file/d/1o3Vi6xMLmKSWcSqyvv6egEKheqG5TXF_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="service-link profile">
+            <div class="svc-icon"><i class="fas fa-id-card-clip"></i></div>
+            <span>Company Profile</span>
+            <i class="fas fa-arrow-up-right-from-square svc-arrow"></i>
+          </a>
+          <a href="https://drive.google.com/file/d/1UrE60Ap6uLO5AvGnMWjVtwSLc6F4TjVR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="service-link portfolio">
+            <div class="svc-icon"><i class="fas fa-briefcase"></i></div>
+            <span>Previous Work</span>
+            <i class="fas fa-arrow-up-right-from-square svc-arrow"></i>
+          </a>
+          <a href="https://drive.google.com/file/d/1mF4m9G2_Og4km4ljtXI4LTreW6u6n53_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="service-link catering">
+            <div class="svc-icon"><i class="fas fa-utensils"></i></div>
+            <span>Catering Profile</span>
+            <i class="fas fa-arrow-up-right-from-square svc-arrow"></i>
+          </a>
+          <a href="https://drive.google.com/file/d/1jdP3koilSbgRfad_gCGLglVJD-7YBI1B/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="service-link iso">
+            <div class="svc-icon"><i class="fas fa-award"></i></div>
+            <span>ISO Certificates</span>
+            <i class="fas fa-arrow-up-right-from-square svc-arrow"></i>
+          </a>
+          <a href="https://drive.google.com/file/d/13Amj33YnjwdEHl-zljUGIsUKhphohxYt/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="service-link protocol">
+            <div class="svc-icon"><i class="fas fa-handshake"></i></div>
+            <span>Agri. Protocol</span>
+            <i class="fas fa-arrow-up-right-from-square svc-arrow"></i>
+          </a>
+          <a href="https://drive.google.com/file/d/1o2Kg2O2sKNqTonl6z5ABdYY_AcvR_wHM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="service-link services">
+            <div class="svc-icon"><i class="fas fa-concierge-bell"></i></div>
+            <span>Our Services</span>
+            <i class="fas fa-arrow-up-right-from-square svc-arrow"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="card-footer fade-up delay-5">
+        <div class="footer-left">
+          <i class="fas fa-shield-halved"></i>
+          EPS Group — NFC Business Profile
+        </div>
+        <div class="footer-badges">
+          <span class="footer-badge"><i class="far fa-credit-card"></i> EPS•GM•2026</span>
+          <span class="footer-badge"><i class="fas fa-lock"></i> Verified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky floating avatar (appears on scroll) -->
+<a href="#" class="avatar-float" id="avatarFloat" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+  <img src="https://i.ibb.co/RGMZjkCB/Whats-App-Image-2026-03-30-at-1-18-05-PM.jpg" alt="Ayman Maher">
+</a>
+
+<!-- Toast -->
+<div id="copyToast" class="toast-msg">
+  <span class="toast-icon"><i class="fas fa-check"></i></span>
+  <span id="toastText">Copied to clipboard</span>
+</div>
+
+<!-- Sticky floating avatar (appears on scroll) -->
+<a href="#" class="avatar-float" id="avatarFloat" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+  <img src="https://i.ibb.co/RGMZjkCB/Whats-App-Image-2026-03-30-at-1-18-05-PM.jpg" alt="Ayman Maher">
+</a>
+
+<!-- Toast -->
+<div id="copyToast" class="toast-msg">
+  <span class="toast-icon"><i class="fas fa-check"></i></span>
+  <span id="toastText">Copied to clipboard</span>
+</div>
+
+<!-- QR Code Elements (تم نقلهم هنا ليعمل الجافاسكريبت) -->
+<!-- زر الـ QR العائم -->
+<div class="qr-float" onclick="toggleQRModal()" title="Show QR Code">
+  <i class="fas fa-qrcode"></i>
+</div>
+
+<!-- نافذة الـ Modal المنبثقة -->
+<div class="modal-overlay" id="qrModal">
+  <div class="modal-content fade-up">
+    <!-- زر الإغلاق -->
+    <span class="close-modal" onclick="toggleQRModal()">&times;</span>
+    
+    <div class="qr-header">
+      <div class="section-icon contact-icon" style="margin: 0 auto;">
+        <i class="fas fa-qrcode"></i>
+      </div>
+      <h3>Scan to Connect</h3>
+      <p>Point your camera to save the contact</p>
+    </div>
+    
+    <!-- صورة الـ QR (سيتم توليدها بالجافاسكريبت) -->
+    <div class="qr-image-wrapper">
+      <img id="generatedQR" src="" alt="QR Code" />
+    </div>
+    
+    <button class="action-btn save-contact" onclick="toggleQRModal()" style="width:100%; margin-top:0;">
+      Close
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ===== COPY FUNCTIONALITY =====
+  const toast = document.getElementById('copyToast');
+  const toastText = document.getElementById('toastText');
+  let toastTimeout;
+
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const text = btn.getAttribute('data-copy');
+      if (!text) return;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const display = text.length > 30 ? text.slice(0, 27) + '...' : text;
+        showToast(display + ' copied');
+        btn.classList.add('copied');
+        btn.innerHTML = '<i class="fas fa-check"></i> Done';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = '<i class="far fa-copy"></i> Copy';
+        }, 2000);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied!');
+      });
+    });
+  });
+
+  // ===== MAKE PHONES CLICKABLE =====
+  ['phone1-val', 'phone2-val'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      const num = el.innerText.trim();
+      el.innerHTML = '<a href="tel:' + num + '">' + num + '</a>';
+    }
+  });
+
+  // ===== SHARE PROFILE =====
+  window.shareProfile = function() {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Ayman Maher - EPS Group',
+        text: 'Connect with Ayman Maher, General Manager at EPS Group',
+        url: window.location.href
+      }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('Profile link copied!');
+      });
+    }
+  };
+
+  // ===== PARTICLE SYSTEM =====
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animId;
+  const PARTICLE_COUNT = 40;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticles() {
+    particles = [];
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 1.5 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.3,
+        speedY: (Math.random() - 0.5) * 0.3,
+        opacity: Math.random() * 0.4 + 0.1,
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, i) => {
+      p.x += p.speedX;
+      p.y += p.speedY;
+      p.pulse += 0.02;
+
+      // Wrap around edges
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+
+      const alpha = p.opacity * (0.5 + 0.5 * Math.sin(p.pulse));
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(45, 212, 191, ' + alpha + ')';
+      ctx.fill();
+
+      // Draw connections
+      for (let j = i + 1; j < particles.length; j++) {
+        const p2 = particles[j];
+        const dx = p.x - p2.x;
+        const dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 150) {
+          const lineAlpha = (1 - dist / 150) * 0.08;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = 'rgba(45, 212, 191, ' + lineAlpha + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    });
+
+    animId = requestAnimationFrame(drawParticles);
+  }
+
+  // Check reduced motion preference
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  resize();
+  createParticles();
+  if (!prefersReducedMotion) {
+    drawParticles();
+  }
+
+  window.addEventListener('resize', () => {
+    resize();
+    createParticles();
+  });
+
+  // ===== STICKY AVATAR ON SCROLL =====
+  const avatarFloat = document.getElementById('avatarFloat');
+  const avatarWrapper = document.querySelector('.avatar-wrapper');
+
+  if (avatarWrapper && avatarFloat) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          avatarFloat.classList.add('visible');
+        } else {
+          avatarFloat.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    observer.observe(avatarWrapper);
+  }
+
+  // ===== TAPPABLE CONTACT ICONS =====
+  let activeDetail = null;
+
+  window.toggleDetail = function(iconEl, type) {
+    const card = iconEl.closest('.info-card');
+    const detail = card.querySelector('#detail-' + type);
+
+    // deactivate all icons
+    card.querySelectorAll('.tap-icon').forEach(i => i.classList.remove('active'));
+    // hide all details
+    card.querySelectorAll('.tap-detail').forEach(d => d.classList.remove('show'));
+
+    if (activeDetail === type) {
+      activeDetail = null;
+      return;
+    }
+
+    iconEl.classList.add('active');
+    if (detail) {
+      detail.classList.add('show');
+    }
+    activeDetail = type;
+  };
+
+  window.copyText = function(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Copied: ' + (text.length > 30 ? text.slice(0, 27) + '...' : text));
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied!');
+    });
+  };
+
+  // ===== QR CODE MODAL =====
+  const modal = document.getElementById('qrModal');
+  const qrImg = document.getElementById('generatedQR');
+
+  window.toggleQRModal = function() {
+    const isShow = modal.classList.contains('show');
+    
+    if (!isShow) {
+      // توليد رابط الـ QR للصفحة الحالية
+      const currentUrl = encodeURIComponent('https://aymanmaher.netlify.app/');
+      // استخدام API مجاني لتوليد الصورة
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${currentUrl}&bgcolor=ffffff`;
+      modal.classList.add('show');
+    } else {
+      modal.classList.remove('show');
+    }
+  };
+
+  // إغلاق النافذة عند الضغط خارج الصندوق
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      toggleQRModal();
+    }
+  });
+
+  // ===== SAVE CONTACT FUNCTION =====
+  window.saveContact = function() {
+    // بيانات جهة الاتصال بصيغة vCard
+    const vCardData = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Maher;Ayman;;;',
+      'FN:Ayman Maher',
+      'ORG:EPS Group',
+      'TITLE:General Manager',
+      'TEL;TYPE=CELL:+201501599401',
+      'TEL;TYPE=WORK,VOICE:+201036489401',
+      'EMAIL:ayman.maher@eps-company.com',
+      'URL:https://www.eps-company.com',
+      'ADR;TYPE=WORK:;;21 Abdel Majeed Al-Ramali St;Bab Al-Louk;Cairo;;Egypt',
+      'END:VCARD'
+    ].join('\n');
+
+    // إنشاء رابط تحميل الملف
+    const blob = new Blob([vCardData], { type: 'text/vcard' });
+    const url = URL.createObjectURL(blob);
+    
+    const newLink = document.createElement('a');
+    newLink.download = 'Ayman_Maher_EPS.vcf';
+    newLink.href = url;
+
+    // تفعيل الضغط التلقائي
+    newLink.click();
+    
+    // تنظيف الذاكرة
+    URL.revokeObjectURL(url);
+
+    // إظهار رسالة نجاح
+    showToast('Contact file downloaded!');
+  };
+
+  // ===== LIVE CLOCK & DATE =====
+  function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+    const clockEl = document.getElementById('liveClock');
+    if (clockEl) clockEl.textContent = h + ':' + m + ':' + s;
+  }
+
+  function setDate() {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+    const dateEl = document.getElementById('profileDate');
+    if (dateEl) dateEl.textContent = dd + '-' + mm + '-' + yyyy;
+  }
+
+  setDate();
+  updateClock();
+  setInterval(updateClock, 1000);
+  
+  // ===== THEME TOGGLE LOGIC =====
+  const themeToggle = document.getElementById('themeToggle');
+  const htmlEl = document.documentElement;
+  
+  // تحميل الثيم المحفوظ
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  htmlEl.setAttribute('data-theme', savedTheme);
+
+  // دالة تبديل الثيم
+  function switchTheme() {
+    const currentTheme = htmlEl.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    htmlEl.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    // إعادة رسم الجسيمات لتلائم الألوان الجديدة (اختياري)
+    // createParticles(); 
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', switchTheme);
+  }
+})();
+</script>
+</body>
+</html>
+</html>
